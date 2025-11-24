@@ -1,19 +1,4 @@
-import sqlite3, os, datetime
 
-DB = "budgetpal.db"
-
-# ---------- SETUP & HELPERS ----------
-
-def db():
-    c = sqlite3.connect(DB)
-    c.execute("""
-        CREATE TABLE IF NOT EXISTS expenses(
-            id INTEGER PRIMARY KEY,
-            date TEXT, cat TEXT, amt REAL, note TEXT)
-    """)
-    c.execute("""
-        CREATE TABLE IF NOT EXISTS budgets(
-            month TEXT PRIMARY KEY,
             limit_amt REAL)
     """)
     c.commit()
